@@ -7,6 +7,7 @@ Disusun 25 Desember 2026.
 ## Isi repo
 
 - **[PROMPT-MUSE.md](PROMPT-MUSE.md):** prompt siap tempel untuk Muse, sudah termasuk larangan dan peringatan keamanan.
+- **[PROMPT-MUSE-2.5D.md](PROMPT-MUSE-2.5D.md):** prompt siap tempel untuk stickman di atas latar 2,5D, tanpa 3D penuh atau WebGL.
 - **README.md:** file ini, berisi ringkasan alat, hasil pemeriksaan keamanan, dan cara pakai.
 
 ## Cara pakai
@@ -41,6 +42,25 @@ Disusun 25 Desember 2026.
 | [boytchev/mannequin.js](https://github.com/boytchev/mannequin.js) | Badan 3D yang bisa diatur posenya (cadangan) | GPL-3.0 |
 
 Belum ada library stickman yang masih diurus, jadi prompt menyuruh Muse menggambar stickman sendiri dengan garis 2D.
+
+## Pilihan ringan: stickman di atas latar 2,5D
+
+Kalau render 3D terlalu berat, pakai [PROMPT-MUSE-2.5D.md](PROMPT-MUSE-2.5D.md). Latarnya dibuat dari lapisan datar yang diberi kedalaman lewat CSS, jadi tidak butuh WebGL. Render-nya tetap butuh Chrome headless.
+
+| Repo | Fungsinya | Lisensi |
+|------|-----------|---------|
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Sekitar 150 resep shot Remotion, termasuk kamera 2,5D dan paralaks | Apache-2.0 |
+| [metafizzy/zdog](https://github.com/metafizzy/zdog) | Pseudo-3D bergaya kartun di canvas atau SVG | MIT |
+| [jdan/isomer](https://github.com/jdan/isomer) | Latar isometrik di canvas | MIT |
+| `@remotion/lottie` (bagian dari [Remotion](https://github.com/remotion-dev/remotion)) | Memutar animasi Lottie di Remotion | Lisensi Remotion |
+
+Hasil pemeriksaan keamanan (25 Desember 2026, hanya dibaca, tidak ada yang dijalankan):
+
+- **video-shotcraft:** resep shot, kode contoh dan template-nya aman. Hindari folder `workbench/` (ada skrip yang jalan otomatis saat paket dipasang), `publish/` (unggah ke media sosial lewat layanan pihak ketiga dengan API key), `jianying-export/`, dan skrip efek suara. Banyak repo tiruan dengan bintang sedikit, jadi pakai yang asli.
+- **Zdog, Isomer, @remotion/lottie:** tidak ada dependensi aneh, tidak ada skrip yang jalan otomatis saat dipasang, dan tidak ada panggilan ke server luar.
+- Tidak ditemukan perintah tersembunyi untuk agen atau kode yang disamarkan.
+
+Alternatif lain: [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar), plugin berisi 99 gaya film dari kode, termasuk gaya stickman dan isometrik. Repo ini belum diperiksa keamanannya.
 
 ## Hasil pemeriksaan keamanan
 
